@@ -16,10 +16,6 @@ p{margin:0}
 label{display:block;margin:28px 0 6px;text-align:left;font-weight:700}
 input,button{width:100%;min-height:48px;border:2px solid #0057E1;border-radius:20px;font:inherit}
 input{padding:0 18px;background:#fff}
-fieldset{margin:12px 0 0;padding:0;border:0;text-align:left}
-legend{padding:0;font-weight:700}
-fieldset label{display:flex;align-items:center;gap:10px;min-height:44px;margin:0;font-weight:400}
-fieldset input{width:20px;min-height:20px;margin:0;accent-color:#0057E1}
 button{margin-top:14px;background:#0057E1;color:#fff;font-weight:700;cursor:pointer}
 :focus-visible{outline:3px solid #000;outline-offset:3px}
 #errore{min-height:24px;margin-top:6px;color:#B00020;text-align:left}
@@ -34,11 +30,6 @@ iframe{display:block;width:100%;height:100vh;height:100dvh;border:0}
   <label for="pw">Password</label>
   <input id="pw" type="password" autocomplete="off" autocapitalize="none" required aria-describedby="errore">
   <p id="errore" role="alert"></p>
-  <fieldset>
-    <legend>Versione da provare</legend>
-    <label><input type="radio" name="vista" value="flusso" checked> Tutto in un’unica pagina</label>
-    <label><input type="radio" name="vista" value="schede"> Una sezione per volta</label>
-  </fieldset>
   <button>Entra / Enter</button>
   <p class="nota">Simulazione per i test. Password di prova: <b>dorotea</b></p>
 </form>
@@ -52,7 +43,7 @@ document.querySelector('form').addEventListener('submit', (e) => {
     return;
   }
   const f = document.createElement('iframe');
-  f.src = 'landing.html?vista=' + new FormData(e.target).get('vista');
+  f.src = 'landing.html';
   f.title = 'Villa Dorotea';
   document.body.replaceChildren(f);
 });
