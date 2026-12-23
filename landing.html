@@ -115,7 +115,11 @@ main>section{padding-bottom:28px}
 .apri{display:flex;align-items:center;gap:16px;width:100%;min-height:80px;padding:14px 4px 14px 0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .apri>span{flex:1;min-width:0}
 .apri small{display:block;margin-top:4px;color:var(--tenue);font:400 15px/1.4 Raleway,sans-serif}
-.corpo{padding:4px 0 28px}
+/* The title of an open section stays below the header while its content scrolls; without the summary it takes less room. */
+.unica h2:has([aria-expanded=true]){position:sticky;top:var(--testata);z-index:1;background:var(--fondo);box-shadow:0 1px var(--linea)}
+.apri[aria-expanded=true]{min-height:56px;padding-top:8px;padding-bottom:8px}
+.apri[aria-expanded=true] small{display:none}
+.corpo{padding:12px 0 28px}
 
 @keyframes entra{from{opacity:0;transform:translateY(16px)}}
 main>section>*,.righe>*,#inizio{animation:entra .4s ease-out backwards}
@@ -508,7 +512,11 @@ function makeCollapsible(section) {
   button.type = 'button';
   button.setAttribute('aria-controls', body.id);
   button.append(label, $('.triangolo').cloneNode(true));
-  button.addEventListener('click', () => expand(section, body.hidden));
+  button.addEventListener('click', () => {
+    expand(section, body.hidden);
+    // Closing from the sticky title, halfway down the section, would leave the guest further down the page.
+    if (body.hidden && section.getBoundingClientRect().top < $('.testata').offsetHeight) section.scrollIntoView({ behavior: 'instant' });
+  });
   title.replaceChildren(button);
   section.append(title, body);
   expand(section, false);
