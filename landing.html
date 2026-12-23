@@ -114,14 +114,14 @@ main>section{padding-bottom:28px}
 .unica h2{margin:0;font-size:28px;font-style:normal;font-weight:700;text-align:left}
 .apri{display:flex;align-items:center;gap:16px;width:100%;min-height:80px;padding:14px 4px 14px 0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .apri>span{flex:1;min-width:0}
-.apri small{display:block;margin-top:4px;color:var(--tenue);font:400 15px/1.4 Raleway,sans-serif}
+.apri small{display:block;margin-top:4px;color:var(--tenue);font:400 15px/1.4 Raleway,sans-serif;text-wrap:wrap}
 /* The title of an open section stays below the header while its content scrolls; without the summary it takes less room. */
 .unica .aperta>h2{position:-webkit-sticky;position:sticky;top:var(--testata);z-index:1;background:var(--fondo);box-shadow:0 1px var(--linea)}
 .apri[aria-expanded=true]{min-height:56px;padding-top:8px;padding-bottom:8px}
 .apri[aria-expanded=true] small{display:none}
 .corpo{padding:12px 0 28px}
 
-/* "anteprime" layout: the single page, with an icon on every title and a compact preview in closed sections. */
+/* "anteprime" layout: the single page, with an icon on every title and a description or a compact preview in closed sections. */
 .unica .sezioni{display:none}
 /* At the top of the page the header fades into the photo; further down it becomes blurred glass. */
 .anteprime .testata{background:none}
@@ -133,9 +133,10 @@ main>section{padding-bottom:28px}
 .anteprime .hero{height:348px;margin-top:calc(-1*var(--testata))}
 .anteprime main>section{background:var(--fondo)}
 .segno{flex:none;width:28px;height:28px;color:var(--blu)}
+.anteprime .descritta:not(.aperta) .segno{align-self:flex-start;margin-top:2px}
 .anteprime .apri{min-height:64px;gap:14px}
 .anteprime .apri[aria-expanded=true]{min-height:56px}
-.anteprime main>section:not(#wifi) .apri small{display:none}
+.anteprime main>section>h2{position:-webkit-sticky;position:sticky;top:var(--testata);z-index:1;background:var(--fondo)}
 
 .compatta .corpo{padding:2px 0 22px;cursor:pointer}
 .compatta .riga{flex-flow:column;justify-content:flex-start;gap:6px;min-height:0;padding:0;border:0;text-align:center}
@@ -144,37 +145,14 @@ main>section{padding-bottom:28px}
 .compatta .riga small,.compatta .lato{display:none}
 .compatta .icona{width:26px;height:26px;padding:0;border-radius:0;background:none}
 .compatta .righe{display:grid;gap:10px}
-/* House: the photos side by side. */
-#casa.compatta .righe,#muoversi.compatta .righe{grid-template-columns:repeat(3,minmax(0,1fr))}
-#casa.compatta .riga:not(.con-foto),#casa.compatta .icona{display:none}
-#casa.compatta img{order:-1;aspect-ratio:1;border-radius:14px}
 /* Rules: the main ones, icon above name. */
 #regole.compatta .righe{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-#regole.compatta .riga:not(.breve),#numeri.compatta .riga:not(.breve){display:none}
+#regole.compatta .riga:not(.breve){display:none}
 #regole.compatta b{font-size:13px}
-/* Numbers: two tiles that call straight away. */
-#numeri.compatta .righe{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
-#numeri.compatta .riga{align-items:flex-start;gap:2px;padding:10px 12px;border:1px solid var(--linea);border-radius:14px;background:#fff;text-align:left}
-#numeri.compatta .icona{display:none}
-#numeri.compatta .lato{display:block;max-width:none;text-align:left}
-/* Places to eat: names only, breakfast on the left and meals on the right. */
-#mangiare.compatta .corpo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}
-#mangiare.compatta .scelta{display:contents}
-#mangiare.compatta .scelta button{min-height:32px;padding:0;background:none;color:var(--blu);text-align:left}
-#mangiare.compatta .righe{display:grid!important;align-content:start;gap:6px}
-#mangiare.compatta .riga{align-items:flex-start;text-align:left}
-#mangiare.compatta .icona{display:none}
 /* Nearby: labels on one or two lines. */
 #vicino.compatta .righe{display:flex;flex-wrap:wrap;gap:8px}
 #vicino.compatta .riga{flex-flow:row;gap:8px;padding:7px 14px 7px 10px;border:1px solid var(--linea);border-radius:20px;background:#fff}
 #vicino.compatta .icona{width:20px;height:20px}
-/* What to see: the photo on the left, the other places on the right. */
-#vedere.compatta .righe{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;align-items:center}
-#vedere.compatta .riga{grid-column:2;align-items:flex-start;text-align:left}
-#vedere.compatta .con-foto{grid-area:1/1/span 5;align-self:stretch}
-#vedere.compatta img{order:-1;flex:1;min-height:0;aspect-ratio:auto;height:0;border-radius:14px}
-#vedere.compatta .icona{display:none}
-#muoversi.compatta .riga+.riga{border-left:1px solid var(--linea)}
 /* Check-out: time and progress only. */
 #checkout.compatta .righe{display:none}
 #checkout.compatta .nota{text-align:left}
@@ -342,6 +320,11 @@ const TESTI = {
   vedereHint: ['Minori, Ravello e Amalfi', 'Minori, Ravello and Amalfi'],
   muoversiHint: ['Autobus, traghetti e auto con autista', 'Buses, ferries and car with driver'],
   checkoutHint: ['Orario e cose da controllare', 'Time and things to check'],
+  // Descriptions under the closed titles in the layout with previews; sections without one show the title only.
+  wifiPreview: ['Nome della rete e password', 'Network name and password'],
+  casaPreview: ['Jacuzzi vista mare, sauna e hammam, discesa privata al mare, garage e raccolta differenziata.', 'Sea-view jacuzzi, sauna and hammam, private sea access, garage and recycling.'],
+  mangiarePreview: ['I nostri consigli per colazione, pranzo e cena.', 'Our suggestions for breakfast, lunch and dinner.'],
+  vederePreview: ['Ville, giardini e sentieri tra Minori, Ravello e Amalfi.', 'Villas, gardens and paths around Minori, Ravello and Amalfi.'],
   bye: ['Buon soggiorno', 'Enjoy your stay'],
   private: ['Pagina riservata agli ospiti di Villa Dorotea', 'For Villa Dorotea guests only'],
   backTop: ['Torna su', 'Back to top'],
@@ -385,11 +368,11 @@ const ICONE = {
 };
 
 // Rows: t = title, d = description, i = icon, r = right-hand text, href = link (omit it while the data is missing).
-// img adds a photo below the row, breve keeps the row in the preview of a closed section (rules and numbers only).
+// img adds a photo below the row, breve keeps the row in the preview of the closed house rules.
 const LISTE = {
   numeri: [
-    { i: 'allerta', breve: true, t: ['Emergenze', 'Emergency'], d: ['Carabinieri, ambulanza, vigili del fuoco', 'Police, ambulance, fire brigade'], r: '112', href: 'tel:112' },
-    { i: 'casa', breve: true, t: ['Il vostro host', 'Your host'], d: 'Dorotea Housing', r: '+39 351 446 30 16', href: 'tel:+393514463016' },
+    { i: 'allerta', t: ['Emergenze', 'Emergency'], d: ['Carabinieri, ambulanza, vigili del fuoco', 'Police, ambulance, fire brigade'], r: '112', href: 'tel:112' },
+    { i: 'casa', t: ['Il vostro host', 'Your host'], d: 'Dorotea Housing', r: '+39 351 446 30 16', href: 'tel:+393514463016' },
     { i: 'auto', t: 'Taxi', d: '[nome del servizio]', r: '[numero]' },
     { i: 'auto', t: ['Transfer privato', 'Private transfer'], d: ['Lo organizziamo noi', 'We arrange it for you'], r: 'WhatsApp', href: 'https://wa.me/393514463016' },
     { i: 'croce', t: ['Guardia medica turistica', 'Tourist medical service'], d: '[indirizzo]', r: '[numero]' },
@@ -574,10 +557,15 @@ function makeCollapsible(section) {
   body.append(...section.childNodes);
   const name = el('span', title.textContent);
   if (title.dataset.t) { name.dataset.t = title.dataset.t; delete title.dataset.t; }
-  const hint = el('small');
-  hint.dataset.t = section.id + 'Hint';
   const label = el('span');
-  label.append(name, hint);
+  label.append(name);
+  const hintKey = section.id + (anteprime ? 'Preview' : 'Hint');
+  if (TESTI[hintKey]) {
+    const hint = el('small');
+    hint.dataset.t = hintKey;
+    label.append(hint);
+    section.classList.add('descritta');
+  }
   const button = el('button', '', 'apri');
   button.type = 'button';
   button.setAttribute('aria-controls', body.id);
@@ -589,9 +577,9 @@ function makeCollapsible(section) {
     if (section.getBoundingClientRect().top < $('.testata').offsetHeight && !section.classList.contains('aperta')) section.scrollIntoView({ behavior: 'instant' });
   });
   button.addEventListener('click', toggle);
-  // A tap anywhere on a preview opens the section, except on the phone numbers, which call straight away.
+  // A tap anywhere on a preview opens the section.
   body.addEventListener('click', (e) => {
-    if (!section.classList.contains('compatta') || e.target.closest('#numeri a')) return;
+    if (!section.classList.contains('compatta')) return;
     e.preventDefault();
     toggle();
   });
@@ -600,8 +588,11 @@ function makeCollapsible(section) {
   expand(section, false);
 }
 
+// Sections that keep part of their content visible when closed.
+const PREVIEWS = ['regole', 'vicino', 'checkout'];
+
 function expand(section, open) {
-  const preview = anteprime && section.id !== 'wifi';
+  const preview = anteprime && PREVIEWS.includes(section.id);
   section.classList.toggle('aperta', open);
   section.classList.toggle('compatta', preview && !open);
   section.querySelector('.corpo').hidden = !open && !preview;
