@@ -57,7 +57,8 @@ document.querySelector('form').addEventListener('submit', (e) => {
     return;
   }
   const f = document.createElement('iframe');
-  f.src = 'landing.html?' + new URLSearchParams(new FormData(e.target));
+  // The timestamp skips the browser cache, so testers always get the latest version.
+  f.src = `landing.html?${new URLSearchParams(new FormData(e.target))}&v=${Date.now()}`;
   f.title = 'Villa Dorotea';
   document.body.replaceChildren(f);
 });

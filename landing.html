@@ -77,7 +77,7 @@ dt{color:var(--tenue);font-size:14px}
 dd{margin:0;font-size:24px;font-weight:700;overflow-wrap:anywhere}
 .scheda .bottone{width:100%}
 .riga{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding:14px 0;border-bottom:1px solid var(--linea);text-decoration:none}
-.riga:has(img){flex-wrap:wrap}
+.con-foto{flex-wrap:wrap}
 .riga img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:20px}
 .riga:last-child{border-bottom:0}
 .riga>span{flex:1;min-width:0}
@@ -99,7 +99,7 @@ progress::-webkit-progress-value{background:var(--blu);transition:width .3s}
 progress::-moz-progress-bar{background:var(--blu)}
 label.riga{justify-content:flex-start;cursor:pointer}
 label.riga input{flex:none;width:28px;height:28px;margin:0;accent-color:var(--blu)}
-label.riga:has(:checked) b{text-decoration:line-through}
+label.riga :checked+span b{text-decoration:line-through}
 
 .prossima{display:flex;align-items:center;gap:16px;margin-top:auto;padding:16px 0 0;color:var(--blu);text-decoration:none}
 .prossima span{flex:1;text-align:right}
@@ -116,7 +116,7 @@ main>section{padding-bottom:28px}
 .apri>span{flex:1;min-width:0}
 .apri small{display:block;margin-top:4px;color:var(--tenue);font:400 15px/1.4 Raleway,sans-serif}
 /* The title of an open section stays below the header while its content scrolls; without the summary it takes less room. */
-.unica h2:has([aria-expanded=true]){position:sticky;top:var(--testata);z-index:1;background:var(--fondo);box-shadow:0 1px var(--linea)}
+.unica .aperta>h2{position:-webkit-sticky;position:sticky;top:var(--testata);z-index:1;background:var(--fondo);box-shadow:0 1px var(--linea)}
 .apri[aria-expanded=true]{min-height:56px;padding-top:8px;padding-bottom:8px}
 .apri[aria-expanded=true] small{display:none}
 .corpo{padding:12px 0 28px}
@@ -423,6 +423,7 @@ function row({ t, d, r, i, img, href }) {
   n.append(main);
   if (r) n.append(el('span', pick(r), 'lato'));
   if (img) {
+    n.classList.add('con-foto');
     const photo = el('img');
     photo.src = img;
     photo.alt = '';
@@ -523,6 +524,7 @@ function makeCollapsible(section) {
 }
 
 function expand(section, open) {
+  section.classList.toggle('aperta', open);
   section.querySelector('.corpo').hidden = !open;
   section.querySelector('.apri').setAttribute('aria-expanded', open);
 }
